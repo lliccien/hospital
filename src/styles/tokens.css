@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Design tokens — variables CSS globales
+   ========================================================================== */
+
+:root {
+  /* Color base (navy + turquesa) */
+  --navy:           #003366;
+  --navy-dark:      #002244;
+  --navy-light:     #1e4d80;
+  --turquoise:      #14b8a6;
+  --turquoise-dark: #0d9488;
+  --turquoise-light:#5eead4;
+
+  /* Color por módulo (router.js los actualiza dinámicamente) */
+  --module-accent:      #14b8a6;
+  --module-accent-soft: #ccfbf1;
+
+  /* Surface */
+  --bg:        #f1f5f9;
+  --surface:   #ffffff;
+  --surface-2: #f8fafc;
+  --border:    #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Text */
+  --text:        #1e293b;
+  --text-muted:  #64748b;
+  --text-invert: #ffffff;
+
+  /* Semantic */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger:  #ef4444;
+  --gold:    #facc15;
+
+  /* Spacing (4px base) */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radius */
+  --r-sm:   6px;
+  --r-md:   12px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+  --r-full: 999px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 3px rgba(15,23,42,.06);
+  --shadow-md: 0 4px 12px rgba(15,23,42,.08);
+  --shadow-lg: 0 12px 32px rgba(15,23,42,.10);
+  --shadow-xl: 0 20px 48px rgba(15,23,42,.14);
+  --glow:      0 0 24px rgba(94,234,212,.55);
+
+  /* Type */
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --sidebar-w:      280px;
+  --sidebar-w-mini: 80px;
+  --topbar-h:       64px;
+
+  /* Motion */
+  --ease:     cubic-bezier(.4, 0, .2, 1);
+  --dur-fast: 150ms;
+  --dur:      250ms;
+  --dur-slow: 500ms;
+}

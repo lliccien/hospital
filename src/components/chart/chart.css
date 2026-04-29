@@ -1,0 +1,32 @@
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--space-5);
+}
+
+.chart-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.chart-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.chart-card__subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.chart-card canvas {
+  width: 100% !important;
+  height: 240px !important;
+  display: block;
+}

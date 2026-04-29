@@ -1,0 +1,188 @@
+.data-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.data-table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.data-table-search {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+.data-table-search i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.data-table-search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font: inherit;
+  outline: none;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+.data-table-search input:focus {
+  border-color: var(--module-accent);
+  background: var(--surface);
+}
+
+.data-table-filters {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+.filter-chip:hover { background: var(--surface); border-color: var(--border-strong); }
+.filter-chip.is-active {
+  background: var(--module-accent);
+  color: white;
+  border-color: var(--module-accent);
+}
+
+.data-table-scroll { overflow-x: auto; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table thead th {
+  background: var(--surface-2);
+  padding: 10px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.data-table tbody tr {
+  transition: background var(--dur-fast);
+}
+.data-table tbody tr:hover { background: var(--surface-2); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+.data-table .cell-primary { font-weight: 600; color: var(--navy); }
+.data-table .cell-muted   { color: var(--text-muted); font-size: 12px; }
+.data-table .cell-actions { text-align: right; white-space: nowrap; }
+
+.data-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12px;
+  color: var(--text-muted);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.pagination {
+  display: flex;
+  gap: 4px;
+}
+.pagination button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+.pagination button:hover { background: var(--surface-2); }
+.pagination button.is-active {
+  background: var(--module-accent);
+  color: white;
+  border-color: var(--module-accent);
+}
+.pagination button:disabled { opacity: .4; cursor: not-allowed; }
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--dur-fast);
+}
+.icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--module-accent);
+  border-color: var(--border);
+}
+.icon-btn--danger:hover { color: var(--danger); }
+
+.cell-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-full);
+  background: linear-gradient(135deg, var(--navy), var(--module-accent));
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.avatar--lg { width: 56px; height: 56px; font-size: 16px; }
+
+.row-actions {
+  display: inline-flex;
+  gap: 4px;
+}

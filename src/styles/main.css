@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Entry point — importa todos los estilos del proyecto.
+   Orden:
+     1. Tokens (variables)
+     2. Reset
+     3. Layout
+     4. Componentes (alfabético)
+   ========================================================================== */
+
+@import "./tokens.css";
+@import "./reset.css";
+@import "./layout.css";
+
+@import "../components/alert/alert.css";
+@import "../components/badge/badge.css";
+@import "../components/breadcrumb/breadcrumb.css";
+@import "../components/chart/chart.css";
+@import "../components/data-table/data-table.css";
+@import "../components/detail-list/detail-list.css";
+@import "../components/empty-state/empty-state.css";
+@import "../components/form-field/form-field.css";
+@import "../components/form-section/form-section.css";
+@import "../components/hub-card/hub-card.css";
+@import "../components/inbox/inbox.css";
+@import "../components/kpi-card/kpi-card.css";
+@import "../components/modal/modal.css";
+@import "../components/page-header/page-header.css";
+@import "../components/sidebar/sidebar.css";
+@import "../components/stat-pill/stat-pill.css";
+@import "../components/tabs/tabs.css";
+@import "../components/timeline/timeline.css";
+@import "../components/toast/toast.css";
+@import "../components/topbar/topbar.css";

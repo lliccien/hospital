@@ -1,0 +1,13 @@
+/** Novedades del hospital (alertas, notificaciones, incidentes). */
+export const novedades = [
+  { id: 'N-301', tipo: 'Alerta',        prioridad: 'alta',   autor: 'Lic. Yajaira Romero', fecha: '2026-04-29 11:30', titulo: 'Falta de personal en turno nocturno', cuerpo: 'Ausencia inesperada de 2 enfermeros en el turno de noche del piso 3. Se solicita refuerzo.' },
+  { id: 'N-302', tipo: 'Notificación',  prioridad: 'media',  autor: 'Dr. Esteban Linares', fecha: '2026-04-29 10:00', titulo: 'Reunión clínica semanal',              cuerpo: 'Se convoca a todo el cuerpo médico el viernes 02-05 a las 8 AM en auditorio.' },
+  { id: 'N-303', tipo: 'Incidente',     prioridad: 'alta',   autor: 'Sr. Antonio Méndez',  fecha: '2026-04-29 03:15', titulo: 'Incidente en estacionamiento',          cuerpo: 'Vehículo no identificado bloqueando acceso de ambulancias. Se gestionó retiro.' },
+  { id: 'N-304', tipo: 'Mantenimiento', prioridad: 'media',  autor: 'Sr. Pedro Hernández', fecha: '2026-04-28 16:45', titulo: 'Falla eléctrica resuelta',              cuerpo: 'Se restableció el suministro en el ala oeste tras 45 minutos de corte.' },
+  { id: 'N-305', tipo: 'Información',   prioridad: 'baja',   autor: 'Ing. Luis Marrero',   fecha: '2026-04-28 14:20', titulo: 'Mantenimiento programado del sistema', cuerpo: 'Sábado 03-05 de 02:00 a 04:00 AM. El sistema no estará disponible.' },
+  { id: 'N-306', tipo: 'Alerta',        prioridad: 'alta',   autor: 'Lic. Mariana Salas',  fecha: '2026-04-28 09:30', titulo: 'Insumos críticos en UCI',                cuerpo: 'Bajo stock de catéteres venosos centrales. Se solicita reposición urgente.' },
+  { id: 'N-307', tipo: 'Notificación',  prioridad: 'media',  autor: 'Lic. Sandra Quintana',fecha: '2026-04-28 08:00', titulo: 'Cierre de mes administrativo',           cuerpo: 'Recordatorio de entregar cierres antes del 30-04 a las 14:00.' },
+  { id: 'N-308', tipo: 'Información',   prioridad: 'baja',   autor: 'Dr. Castillo',        fecha: '2026-04-27 17:00', titulo: 'Curso de actualización ginecología',     cuerpo: 'Inscripciones abiertas hasta el 10-05. Cupos limitados.' },
+  { id: 'N-309', tipo: 'Incidente',     prioridad: 'media',  autor: 'Sr. Francisco Ríos',  fecha: '2026-04-27 22:10', titulo: 'Visitante en estado etílico',            cuerpo: 'Se solicitó retiro de visitante en estado de ebriedad de área de espera.' },
+  { id: 'N-310', tipo: 'Mantenimiento', prioridad: 'alta',   autor: 'Sr. Manuel Aguirre',  fecha: '2026-04-27 14:30', titulo: 'Aire acondicionado UCI-2',               cuerpo: 'Equipo fuera de servicio. Trabajo en marcha. Tiempo estimado 4h.' }
+];
