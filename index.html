@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema de gestión interna del Hospital Médico Quirúrgico.">
+  <meta name="theme-color" content="#003366">
+  <title>Hospital Médico Quirúrgico — Sistema</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <link rel="icon" type="image/webp" href="img/logo.webp">
+</head>
+<body>
+
+  <!-- ====================================================================
+       LOGIN
+       ==================================================================== -->
+  <main id="login-screen" aria-label="Pantalla de inicio de sesión">
+    <div class="login-card" id="login-card">
+      <div class="login-card__inner">
+
+        <div class="login-card__face login-card__front" data-action="flip"
+             role="button" tabindex="0" aria-label="Mostrar formulario de ingreso">
+          <picture>
+            <source srcset="img/logo.webp" type="image/webp">
+            <img src="img-original/Logo SF.png" alt="Logo Hospital Médico Quirúrgico" width="240">
+          </picture>
+          <span class="login-card__front-hint">Toca para ingresar</span>
+        </div>
+
+        <div class="login-card__face login-card__back">
+          <h1 class="login-card__title">Ingreso al Sistema</h1>
+          <form class="login-card__form" id="login-form" novalidate>
+            <div class="field">
+              <label for="login-user">Usuario</label>
+              <input type="text" id="login-user" name="user" autocomplete="username" required>
+            </div>
+            <div class="field">
+              <label for="login-pass">Contraseña</label>
+              <input type="password" id="login-pass" name="pass" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">
+              <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Acceder
+            </button>
+            <button type="button" class="btn btn--ghost btn--block" data-action="flip">
+              <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ====================================================================
+       SISTEMA
+       ==================================================================== -->
+  <div id="app-shell" hidden>
+
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar__brand">
+        <picture>
+          <source srcset="img/logo.webp" type="image/webp">
+          <img src="img-original/Logo SF.png" alt="" aria-hidden="true">
+        </picture>
+        <div class="sidebar__brand-text">
+          <span class="sidebar__brand-name">Hospital MQ</span>
+          <span class="sidebar__brand-tag">Sistema interno</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Módulos">
+        <button class="sidebar__item" data-action="view" data-view="inicio" aria-current="page">
+          <i class="bi bi-house-door" aria-hidden="true"></i><span>Inicio</span>
+        </button>
+        <button class="sidebar__item" data-action="view" data-view="administracion">
+          <i class="bi bi-building" aria-hidden="true"></i><span>Administración</span>
+        </button>
+        <button class="sidebar__item" data-action="view" data-view="bienes">
+          <i class="bi bi-box-seam" aria-hidden="true"></i><span>Bienes Nacionales</span>
+        </button>
+        <button class="sidebar__item" data-action="view" data-view="direccion">
+          <i class="bi bi-person-badge" aria-hidden="true"></i><span>Dirección</span>
+        </button>
+        <button class="sidebar__item" data-action="view" data-view="enfermeria">
+          <i class="bi bi-heart-pulse" aria-hidden="true"></i><span>Enfermería</span>
+        </button>
+        <button class="sidebar__item" data-action="view" data-view="informatica">
+          <i class="bi bi-pc-display" aria-hidden="true"></i><span>Informática</span>
+        </button>
+        <button class="sidebar__item" data-action="view" data-view="mantenimiento">
+          <i class="bi bi-tools" aria-hidden="true"></i><span>Mantenimiento</span>
+        </button>
+        <button class="sidebar__item" data-action="view" data-view="registros">
+          <i class="bi bi-folder2-open" aria-hidden="true"></i><span>Registros Médicos</span>
+        </button>
+        <button class="sidebar__item" data-action="view" data-view="rrhh">
+          <i class="bi bi-people" aria-hidden="true"></i><span>RRHH</span>
+        </button>
+        <button class="sidebar__item" data-action="view" data-view="seguridad">
+          <i class="bi bi-shield-check" aria-hidden="true"></i><span>Seguridad</span>
+        </button>
+        <button class="sidebar__item" data-action="view" data-view="servicios">
+          <i class="bi bi-gear" aria-hidden="true"></i><span>Servicios Generales</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button class="sidebar__logout" data-action="exit">
+          <i class="bi bi-box-arrow-left" aria-hidden="true"></i><span>Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="topbar__hamburger" data-action="toggle-nav"
+                aria-label="Abrir menú" aria-controls="sidebar">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <h1 class="topbar__title">
+          <span id="topbar-title">Inicio</span>
+          <small id="topbar-subtitle">Bienvenido al sistema</small>
+        </h1>
+        <div class="topbar__spacer"></div>
+        <div class="topbar__user" aria-label="Usuario activo">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <span>Usuario</span>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspace">
+
+        <!-- ============ INICIO ============ -->
+        <section class="view" data-view-panel="inicio" aria-labelledby="topbar-title">
+          <div class="hero">
+            <picture>
+              <source srcset="img/historia.webp" type="image/webp">
+              <img src="img-original/historia.png" alt="Historia del hospital" loading="eager">
+            </picture>
+          </div>
+          <div class="mv-grid">
+            <div class="mv-card">
+              <picture>
+                <source srcset="img/mision.webp" type="image/webp">
+                <img src="img-original/mision.png" alt="Misión del hospital" loading="lazy">
+              </picture>
+            </div>
+            <div class="mv-card">
+              <picture>
+                <source srcset="img/vision.webp" type="image/webp">
+                <img src="img-original/vision.png" alt="Visión del hospital" loading="lazy">
+              </picture>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ADMINISTRACIÓN ============ -->
+        <section class="view" data-view-panel="administracion" hidden>
+          <header class="view__header">
+            <span class="view__eyebrow">Módulo</span>
+            <h2 class="view__title">Administración</h2>
+            <p class="view__subtitle">Gestión administrativa del hospital.</p>
+          </header>
+          <div class="module-layout">
+            <div class="module-illustration">
+              <picture>
+                <source srcset="img/admin.webp" type="image/webp">
+                <img src="img-original/Admin.png" alt="Administración" loading="lazy">
+              </picture>
+            </div>
+            <div class="module-grid">
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">REPORTES</span>
+                  <span class="module-card__desc">Asistencia externa</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-journal-medical" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">INFORMES</span>
+                  <span class="module-card__desc">Escritos varios</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-send-check" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">SOLICITUDES</span>
+                  <span class="module-card__desc">Insumos economato</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">NOVEDADES</span>
+                  <span class="module-card__desc">Alertas de servicio</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ BIENES NACIONALES ============ -->
+        <section class="view" data-view-panel="bienes" hidden>
+          <header class="view__header">
+            <span class="view__eyebrow">Módulo</span>
+            <h2 class="view__title">Bienes Nacionales</h2>
+            <p class="view__subtitle">Inventario y control de activos.</p>
+          </header>
+          <div class="module-layout">
+            <div class="module-illustration">
+              <picture>
+                <source srcset="img/bn.webp" type="image/webp">
+                <img src="img-original/bn.png" alt="Bienes Nacionales" loading="lazy">
+              </picture>
+            </div>
+            <div class="module-grid">
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">COMUNICADOS</span>
+                  <span class="module-card__desc">Internos / Externos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-journal-medical" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">INFORMES</span>
+                  <span class="module-card__desc">Inventarios</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-send-check" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">SOLICITUDES</span>
+                  <span class="module-card__desc">Equipos / Implementos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">NOVEDADES</span>
+                  <span class="module-card__desc">Documentos</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ DIRECCIÓN ============ -->
+        <section class="view" data-view-panel="direccion" hidden>
+          <header class="view__header">
+            <span class="view__eyebrow">Módulo</span>
+            <h2 class="view__title">Dirección</h2>
+            <p class="view__subtitle">Gestión directiva.</p>
+          </header>
+          <div class="module-layout">
+            <div class="module-illustration">
+              <picture>
+                <source srcset="img/dir.webp" type="image/webp">
+                <img src="img-original/dir.png" alt="Dirección" loading="lazy">
+              </picture>
+            </div>
+            <div class="module-grid">
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">COMUNICADOS</span>
+                  <span class="module-card__desc">Internos / Externos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-journal-medical" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">INFORMES</span>
+                  <span class="module-card__desc">Informes generales</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-send-check" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">SOLICITUDES</span>
+                  <span class="module-card__desc">Equipos / Implementos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">NOVEDADES</span>
+                  <span class="module-card__desc">Documentos</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ENFERMERÍA ============ -->
+        <section class="view" data-view-panel="enfermeria" hidden>
+          <header class="view__header">
+            <span class="view__eyebrow">Módulo</span>
+            <h2 class="view__title">Enfermería</h2>
+            <p class="view__subtitle">Servicio de enfermería.</p>
+          </header>
+          <div class="module-layout">
+            <div class="module-illustration">
+              <picture>
+                <source srcset="img/enfermera.webp" type="image/webp">
+                <img src="img-original/enfermera.png" alt="Enfermería" loading="lazy">
+              </picture>
+            </div>
+            <div class="module-grid">
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">REPORTES</span>
+                  <span class="module-card__desc">Evolución de pacientes</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-journal-medical" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">INFORMES</span>
+                  <span class="module-card__desc">Cambios de guardia</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-send-check" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">SOLICITUDES</span>
+                  <span class="module-card__desc">Insumos y farmacia</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">NOVEDADES</span>
+                  <span class="module-card__desc">Alertas del servicio</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ INFORMÁTICA ============ -->
+        <section class="view" data-view-panel="informatica" hidden>
+          <header class="view__header">
+            <span class="view__eyebrow">Módulo</span>
+            <h2 class="view__title">Informática</h2>
+            <p class="view__subtitle">Soporte tecnológico y sistemas.</p>
+          </header>
+          <div class="module-layout">
+            <div class="module-illustration">
+              <picture>
+                <source srcset="img/informatica.webp" type="image/webp">
+                <img src="img-original/informatica.png" alt="Informática" loading="lazy">
+              </picture>
+            </div>
+            <div class="module-grid">
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">REPORTES</span>
+                  <span class="module-card__desc">Levantamiento técnico</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-journal-medical" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">INFORMES</span>
+                  <span class="module-card__desc">Cambios de equipos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="view" data-view="perfiles">
+                <span class="module-card__icon"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">PERFILES</span>
+                  <span class="module-card__desc">Gestión de usuarios</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-send-check" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">SOLICITUDES</span>
+                  <span class="module-card__desc">Asistencia / Equipos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">NOVEDADES</span>
+                  <span class="module-card__desc">Alertas</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ MANTENIMIENTO ============ -->
+        <section class="view" data-view-panel="mantenimiento" hidden>
+          <header class="view__header">
+            <span class="view__eyebrow">Módulo</span>
+            <h2 class="view__title">Mantenimiento Técnico</h2>
+            <p class="view__subtitle">Servicios técnicos del hospital.</p>
+          </header>
+          <div class="module-layout">
+            <div class="module-illustration">
+              <picture>
+                <source srcset="img/mant.webp" type="image/webp">
+                <img src="img-original/Mant.png" alt="Mantenimiento" loading="lazy">
+              </picture>
+            </div>
+            <div class="module-grid">
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">REPORTES</span>
+                  <span class="module-card__desc">Fallas y averías</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-journal-medical" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">INFORMES</span>
+                  <span class="module-card__desc">Comunicados de fallas</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-send-check" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">SOLICITUDES</span>
+                  <span class="module-card__desc">Equipos / Implementos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">NOVEDADES</span>
+                  <span class="module-card__desc">Alertas del servicio</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ REGISTROS MÉDICOS ============ -->
+        <section class="view" data-view-panel="registros" hidden>
+          <header class="view__header">
+            <span class="view__eyebrow">Módulo</span>
+            <h2 class="view__title">Registros Médicos</h2>
+            <p class="view__subtitle">Historias clínicas y estadísticas.</p>
+          </header>
+          <div class="module-layout">
+            <div class="module-illustration">
+              <picture>
+                <source srcset="img/hmed.webp" type="image/webp">
+                <img src="img-original/hmed.png" alt="Registros Médicos" loading="lazy">
+              </picture>
+            </div>
+            <div class="module-grid">
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">REPORTES</span>
+                  <span class="module-card__desc">Historias</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-journal-medical" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">INFORMES</span>
+                  <span class="module-card__desc">Estadísticas</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-send-check" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">SOLICITUDES</span>
+                  <span class="module-card__desc">Insumos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">NOVEDADES</span>
+                  <span class="module-card__desc">Hojas de novedades</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ RRHH ============ -->
+        <section class="view" data-view-panel="rrhh" hidden>
+          <header class="view__header">
+            <span class="view__eyebrow">Módulo</span>
+            <h2 class="view__title">Recursos Humanos</h2>
+            <p class="view__subtitle">Gestión del capital humano.</p>
+          </header>
+          <div class="module-layout">
+            <div class="module-illustration">
+              <picture>
+                <source srcset="img/capital.webp" type="image/webp">
+                <img src="img-original/capital.png" alt="Recursos Humanos" loading="lazy">
+              </picture>
+            </div>
+            <div class="module-grid">
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">COMUNICADOS</span>
+                  <span class="module-card__desc">Internos / Externos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-journal-medical" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">CONTRATACIONES</span>
+                  <span class="module-card__desc">Ingresos / Egresos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-send-check" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">SOLICITUDES</span>
+                  <span class="module-card__desc">Asistencia / Equipos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">NOVEDADES</span>
+                  <span class="module-card__desc">Formatos</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ SEGURIDAD ============ -->
+        <section class="view" data-view-panel="seguridad" hidden>
+          <header class="view__header">
+            <span class="view__eyebrow">Módulo</span>
+            <h2 class="view__title">Seguridad</h2>
+            <p class="view__subtitle">Vigilancia y control de accesos.</p>
+          </header>
+          <div class="module-layout">
+            <div class="module-illustration">
+              <picture>
+                <source srcset="img/security.webp" type="image/webp">
+                <img src="img-original/security.png" alt="Seguridad" loading="lazy">
+              </picture>
+            </div>
+            <div class="module-grid">
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">REPORTES</span>
+                  <span class="module-card__desc">Vehículos / Puertas</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-journal-medical" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">INFORMES</span>
+                  <span class="module-card__desc">Escritos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-send-check" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">SOLICITUDES</span>
+                  <span class="module-card__desc">Insumos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">NOVEDADES</span>
+                  <span class="module-card__desc">Alertas de servicio</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ SERVICIOS GENERALES ============ -->
+        <section class="view" data-view-panel="servicios" hidden>
+          <header class="view__header">
+            <span class="view__eyebrow">Módulo</span>
+            <h2 class="view__title">Servicios Generales</h2>
+            <p class="view__subtitle">Áreas de apoyo del hospital.</p>
+          </header>
+          <div class="module-layout">
+            <div class="module-illustration">
+              <picture>
+                <source srcset="img/sg.webp" type="image/webp">
+                <img src="img-original/sg.png" alt="Servicios Generales" loading="lazy">
+              </picture>
+            </div>
+            <div class="module-grid">
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">REPORTES</span>
+                  <span class="module-card__desc">Áreas atendidas</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-journal-medical" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">INFORMES</span>
+                  <span class="module-card__desc">Documentos</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-send-check" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">SOLICITUDES</span>
+                  <span class="module-card__desc">Insumos / Equipamiento</span>
+                </span>
+              </button>
+              <button class="module-card" data-action="placeholder">
+                <span class="module-card__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                <span class="module-card__body">
+                  <span class="module-card__title">NOVEDADES</span>
+                  <span class="module-card__desc">Cartas</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PERFILES ============ -->
+        <section class="view" data-view-panel="perfiles" hidden>
+          <header class="view__header">
+            <span class="view__eyebrow">Submódulo · Informática</span>
+            <h2 class="view__title">Gestión de Usuarios</h2>
+            <p class="view__subtitle">Administración de perfiles del sistema.</p>
+          </header>
+          <div class="perfiles">
+            <div class="perfiles__cards">
+              <button class="perfil-card" data-action="placeholder">
+                <i class="bi bi-person-plus" aria-hidden="true"></i>
+                <h5>Crear Usuario</h5>
+              </button>
+              <button class="perfil-card" data-action="placeholder">
+                <i class="bi bi-person-gear" aria-hidden="true"></i>
+                <h5>Modificar</h5>
+              </button>
+            </div>
+            <button class="btn btn--ghost" data-action="view" data-view="informatica">
+              <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver a Informática
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
